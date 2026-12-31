@@ -1,0 +1,19 @@
+# Build artifacts
+build/
+x64/
+MeiInjector/
+*.exe
+*.pdb
+*.iobj
+*.ipdb
+*.tlog
+*.lastbuildstate
+*.res
+*.obj
+*.lib
+*.exp
+*.user
+.vs/
+
+# Runtime config
+config.txt
