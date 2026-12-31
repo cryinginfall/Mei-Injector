@@ -1,4 +1,5 @@
 #include "ui/TrayIcon.hpp"
+#include "resource.h"
 
 namespace mei::ui {
 
@@ -17,7 +18,7 @@ bool TrayIcon::Initialize(HWND ownerHwnd, const std::wstring& tooltip) {
     m_nid.uID = 1;
     m_nid.uFlags = NIF_MESSAGE | NIF_ICON | NIF_TIP;
     m_nid.uCallbackMessage = WM_TRAY_CALLBACK;
-    m_nid.hIcon = LoadIconW(nullptr, IDI_APPLICATION);
+    m_nid.hIcon = LoadIconW(GetModuleHandleW(nullptr), MAKEINTRESOURCEW(IDI_MEI_APP));
     wcsncpy_s(m_nid.szTip, tooltip.c_str(), _TRUNCATE);
 
     m_added = Shell_NotifyIconW(NIM_ADD, &m_nid) == TRUE;

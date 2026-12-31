@@ -2,6 +2,7 @@
 #include "core/ProcessInjector.hpp"
 #include "ui/SakuraRenderer.hpp"
 #include "ui/Theme.hpp"
+#include "resource.h"
 
 #include <commdlg.h>
 #include <dwmapi.h>
@@ -60,8 +61,8 @@ bool MainWindow::Create(HINSTANCE hInstance, int nCmdShow) {
     wc.hInstance = hInstance;
     wc.hCursor = LoadCursorW(nullptr, IDC_ARROW);
     wc.lpszClassName = kWindowClassName;
-    wc.hIcon = LoadIconW(nullptr, IDI_APPLICATION);
-    wc.hIconSm = LoadIconW(nullptr, IDI_APPLICATION);
+    wc.hIcon = LoadIconW(hInstance, MAKEINTRESOURCEW(IDI_MEI_APP));
+    wc.hIconSm = LoadIconW(hInstance, MAKEINTRESOURCEW(IDI_MEI_APP));
 
     if (!RegisterClassExW(&wc)) {
         return false;
