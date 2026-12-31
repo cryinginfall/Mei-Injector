@@ -1,27 +1,21 @@
 # Mei Injector
+A simple and lightweight Minecraft Bedrock Edition DLL injector
 
-A lightweight, pastel sakura-themed DLL injector for Windows written in C++20 using native Win32 and GDI+.
+![Mei Injector](assets/preview.png)
 
-## Features
+#### Because PC viruses may use similar code to infect computers this might get recognized as a virus.
+#### BUT this injector does not contain any viruses! Feel free to check the source!
 
-- **Sakura UI**: Custom-drawn frameless pastel pink interface with a minimalist sakura flower emblem.
-- **Process Targeting**: Defaults to `minecraft.windows.exe` with an optional **Custom Target** toggle.
-- **UWP Support**: Automatically grants `ALL APPLICATION PACKAGES` (`S-1-15-2-1`) read/execute permissions to the selected DLL before injection.
-- **Auto Inject**: Configurable delay (in seconds) that watches for the target process and injects automatically.
-- **System Tray**: **Hide Menu** minimizes the window to the system tray with a balloon notification; double-click the tray icon to restore.
-- **Config Persistence**: Saves your target, delay, and DLL path in `config.txt` next to the executable.
+## Features:
+- Inject any DLL into a UWP process (defaults to MCBE for Windows)
+- Automatically adds the "All Application Packages" permission to the DLL so UWP apps can load it
+- Custom Target, Auto Inject with configurable delay, and System Tray support
 
-## Building
+## Troubleshooting:
+VCRUNTIME140_1.dll not found:
+1. Go to https://support.microsoft.com/en-us/help/2977003
+2. Scroll down and download the x64: vc_redist.x64.exe
+3. Run the exe and install it
+4. Mei Injector should open now
 
-### Visual Studio / MSBuild (Recommended)
-Run `build.bat` from the project root, or open `MeiInjector.vcxproj` in Visual Studio and build **Release | x64**.
-
-### CMake
-```bat
-cmake -S . -B build -A x64
-cmake --build build --config Release
-```
-
-## License
-
-MIT
+#### Built with native Win32 & GDI+ (C++20).
